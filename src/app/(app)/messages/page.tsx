@@ -4,10 +4,9 @@ import React from 'react'
 
 const page = () => {
   return (
-    <div className='w-full h-full grid grid-cols-[30%_70%]'>
+    <div className='w-full h-full grid grid-cols-[25%_75%] '>
       <MessageSidebar/>
       <ChatView/>
-
     </div>
   )
 }

@@ -40,7 +40,9 @@ export default function RootLayout({
         className={`${montserrat.variable} ${outfit.variable} ${poppins.variable} ${inter.variable} antialiased 
         bg-[var(--background)] text-[var(--foreground)]`}
       >
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

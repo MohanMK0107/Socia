@@ -7,6 +7,7 @@ import { CiMenuKebab } from "react-icons/ci";
 import { RiPushpinLine, RiUnpinLine } from "react-icons/ri";
 import { BiBellOff, BiBell } from "react-icons/bi";
 import { AiOutlineDelete } from "react-icons/ai";
+import { useChatContext } from "@/src/context/ChatContext";
 
 type ChatUser = {
   id: number;
@@ -183,6 +184,8 @@ const MessageSidebar = ({
 
   const [search, setSearch] = useState("");
 
+  const {setSelectedConversation} = useChatContext();
+
   // Search and sort chats
   const filteredChats = useMemo(() => {
     return [...chatUsers]
@@ -274,12 +277,12 @@ const MessageSidebar = ({
       </div>
 
       {/* Chat users list */}
-      <div className="py-4 overflow-y-auto flex-1">
+      <div className="py-4 overflow-y-auto flex-1 no-scrollbar">
         {filteredChats.length > 0 ? (
           filteredChats.map((chat) => (
             <div
               key={chat.id}
-              onClick={() => onSelectChat?.(chat)}
+              onClick={() => setSelectedConversation(chat)}
               className={`group flex items-center justify-between py-3 px-3 rounded-xl cursor-pointer transition-all ${
                 selectedChatId === chat.id
                   ? "bg-white/10"

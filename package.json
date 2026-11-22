@@ -3,14 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "concurrently \"next dev\" \"tsx watch socket/server.ts\"",
     "build": "next build",
-    "start": "next start",
+    "start": "next start ",
+    "socket:start": "tsx socket/server.ts",
     "lint": "eslint"
   },
   "dependencies": {
     "@clerk/nextjs": "^6.36.2",
-    "@prisma/client": "6.19",
+    "@google-cloud/storage": "^9.0.0",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "axios": "^1.13.2",
     "bcryptjs": "^3.0.3",
     "cloudinary": "^2.8.0",
@@ -24,13 +27,14 @@
     "multer": "^2.0.2",
     "next": "^16.4.3",
     "next-auth": "^4.24.13",
-    "nodemailer": "^7.0.11",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hot-toast": "^2.6.0",
-    "react-icons": "^5.5.0",
+    "react-icons": "^5.7.0",
     "redux": "^5.0.1",
-    "socket.io": "^4.8.1"
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -40,12 +44,18 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/multer": "^2.0.0",
     "@types/node": "^20.19.26",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "concurrently": "^10.0.7",
     "eslint": "^9",
     "eslint-config-next": "16.0.5",
-    "prisma": "6.19",
+    "prisma": "^7.10.1",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
+  },
+  "overrides": {
+    "effect": "^3.22.1"
   }
 }
