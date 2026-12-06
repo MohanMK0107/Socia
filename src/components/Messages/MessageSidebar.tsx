@@ -7,7 +7,7 @@ import { CiMenuKebab } from "react-icons/ci";
 import { RiPushpinLine, RiUnpinLine } from "react-icons/ri";
 import { BiBellOff, BiBell } from "react-icons/bi";
 import { AiOutlineDelete } from "react-icons/ai";
-import { useChatContext } from "@/src/context/ChatContext";
+import { useChatContext } from "@/context/ChatContext";
 
 type ChatUser = {
   id: number;

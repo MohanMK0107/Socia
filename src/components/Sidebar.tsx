@@ -9,7 +9,7 @@ import { PiUsers, PiNotificationBold } from "react-icons/pi";
 import { FaUser } from "react-icons/fa";
 import ThemeToggle from "./ThemeToggle";
 import { useRouter } from "next/navigation";
-
+import { signOut } from "next-auth/react";
 type sideBarDataType = {
   label: string;
   icon: IconType;
@@ -30,7 +30,9 @@ const Sidebar = () => {
     },
     { label: "Profile", icon: FaUser, link: "/profile" },
   ];
-  const router = useRouter()
+  const router = useRouter();
+
+
   return (
     <aside className="flex  gap-5 md:flex-col md:items-center lg:items-start h-full bg-[var(--background)] text-[var(--foreground)]">
       <div className=" mt-5 md:flex px-2 hidden ">
@@ -45,7 +47,7 @@ const Sidebar = () => {
           {sidebarData.map((item, index) => (
             <div
               key={index}
-              onClick={()=>router.push(item.link)}
+              onClick={() => router.push(item.link)}
               className="flex items-center justify-center md:justify-start gap-3 w-full hover:bg-white/10 px-2 py-2 rounded-lg cursor-pointer transition-all duration-300"
             >
               <item.icon className="w-7 h-7 " />
@@ -57,7 +59,7 @@ const Sidebar = () => {
           <ThemeToggle />
         </div>
 
-        <button className="group w-full hidden md:flex items-center md:justify-center lg:justify-end gap-3 px-3 mb-5 cursor-pointer ">
+        <button  className="group w-full hidden md:flex items-center md:justify-center lg:justify-end gap-3 px-3 mb-5 cursor-pointer ">
           <span className="f-outfit font-light hidden text-[18px] lg:block  tracking-wider transition-all duration-300 group-hover:text-red-500">
             Logout
           </span>

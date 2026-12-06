@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import socket from "@/src/lib/socket";
 
 import {
   FiVideo,
@@ -20,7 +19,7 @@ import {
   FiArrowLeft,
 } from "react-icons/fi";
 import { RiSendInsLine } from "react-icons/ri";
-import { useChatContext } from "@/src/context/ChatContext";
+import { useChatContext } from "@/context/ChatContext";
 
 interface Message {
   id: string;
@@ -99,24 +98,13 @@ export default function ChatWindow() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const [openSelectPerson,setOpenSelectPersom] = useState<boolean>(false);
+
   const { selectedConversation } = useChatContext();
 
   // Socket connection
 
-  useEffect(() => {
-    socket.connect();
 
-    const handleMessage = (data: Message) => {
-      setMessages((prev) => [...prev, data]);
-    };
-
-    socket.on("receive_message", handleMessage);
-
-    return () => {
-      socket.off("receive_message", handleMessage);
-      socket.disconnect();
-    };
-  }, []);
 
   // Scroll to latest message
 
@@ -136,29 +124,6 @@ export default function ChatWindow() {
 
   // Send text message
 
-  const sendMessage = () => {
-    if (!message.trim() || !socket.connected) return;
-
-    const messageData: Message = {
-      id: crypto.randomUUID(),
-      sender: currentUser,
-      message: message.trim(),
-      type: "text",
-      createdAt: new Date().toISOString(),
-      status: "sent",
-    };
-
-    console.log("message data", messageData);
-    console.log("convId", activeConversation)
-
-    socket.emit("send_message", {
-      ...messageData,
-      conversationId: activeConversation.id,
-    });
-
-    setMessages((prev) => [...prev, messageData]);
-    setMessage("");
-  };
 
   // Select image or video
 
@@ -202,49 +167,7 @@ export default function ChatWindow() {
 
   // Upload media
 
-  const sendMedia = async () => {
-    if (!selectedFile || uploading) return;
 
-    try {
-      setUploading(true);
-
-      const formData = new FormData();
-      formData.append("file", selectedFile);
-
-      const response = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
-      });
-
-      if (!response.ok) {
-        throw new Error("Upload failed");
-      }
-
-      const { url } = await response.json();
-
-      const messageData: Message = {
-        id: crypto.randomUUID(),
-        sender: currentUser,
-        type: selectedFile.type.startsWith("image/") ? "image" : "video",
-        mediaUrl: url,
-        createdAt: new Date().toISOString(),
-        status: "sent",
-      };
-
-      socket.emit("send_message", {
-        ...messageData,
-        conversationId: activeConversation.id,
-      });
-
-      setMessages((prev) => [...prev, messageData]);
-
-      removeSelectedFile();
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setUploading(false);
-    }
-  };
 
   const filteredConversations = conversations.filter((conversation) =>
     conversation.name.toLowerCase().includes(search.toLowerCase()),
@@ -427,7 +350,6 @@ export default function ChatWindow() {
               )}
 
               <button
-                onClick={sendMedia}
                 disabled={uploading}
                 className=" mt-3 w-full py-2.5 rounded-xl border border-violet-400/40 hover:border-violet-400 text-sm transition disabled:opacity-40 "
               >
@@ -463,7 +385,6 @@ export default function ChatWindow() {
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey) {
                     e.preventDefault();
-                    sendMessage();
                   }
                 }}
                 placeholder={`Message ${activeConversation.name}...`}
@@ -475,7 +396,6 @@ export default function ChatWindow() {
               </button>
 
               <button
-                onClick={sendMessage}
                 disabled={!message.trim()}
                 className=" w-10 h-10 rounded-xl border border-violet-400/40 flex items-center justify-center hover:border-violet-400 disabled:opacity-30 transition "
               >

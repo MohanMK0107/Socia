@@ -1,5 +1,6 @@
-import ChatView from '@/src/components/Messages/ChatView'
-import MessageSidebar from '@/src/components/Messages/MessageSidebar'
+import ChatView from '@/components/Messages/ChatView'
+import MessageSidebar from '@/components/Messages/MessageSidebar'
+import NewChat from '@/components/Messages/NewChat'
 import React from 'react'
 
 const page = () => {
@@ -7,6 +8,7 @@ const page = () => {
     <div className='w-full h-full grid grid-cols-[25%_75%] '>
       <MessageSidebar/>
       <ChatView/>
+      <NewChat/>
     </div>
   )
 }
