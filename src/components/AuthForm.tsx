@@ -43,15 +43,12 @@ export default function AuthForm({ type }: AuthFormProps) {
     setLoading(true);
 
     try {
-     
     } catch (error) {
       console.error("Authentication error:", error);
     } finally {
       setLoading(false);
     }
   };
-
-
 
   return (
     <div className="w-full max-w-md">
@@ -82,26 +79,48 @@ export default function AuthForm({ type }: AuthFormProps) {
         <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-40 h-40 bg-violet-600/20 blur-[80px] pointer-events-none" />
 
         {/* Form */}
-        <form onSubmit={(e)=>handleSubmit(e)} className="space-y-4">
+        <form onSubmit={(e) => handleSubmit(e)} className="space-y-4">
           {!isLogin && (
             <div>
+              <div>
+                <label className="block text-sm text-zinc-300 mb-2">
+                  First name
+                </label>
+
+                <div className="relative">
+                  <FiUser className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" />
+
+                  <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Your name"
+                    required
+                    autoComplete="name"
+                    className="w-full rounded-xl border border-white/10 bg-black/20 py-3 pl-11 pr-4 text-sm text-white placeholder:text-zinc-600 outline-none transition focus:border-violet-500/70 focus:ring-2 focus:ring-violet-500/10"
+                  />
+                </div>
+              </div>
+              <div>
               <label className="block text-sm text-zinc-300 mb-2">
-                Full name
-              </label>
+                  Last name
+                </label>
 
-              <div className="relative">
-                <FiUser className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" />
+                <div className="relative">
+                  <FiUser className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" />
 
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Your name"
-                  required
-                  autoComplete="name"
-                  className="w-full rounded-xl border border-white/10 bg-black/20 py-3 pl-11 pr-4 text-sm text-white placeholder:text-zinc-600 outline-none transition focus:border-violet-500/70 focus:ring-2 focus:ring-violet-500/10"
-                />
+                  <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Your name"
+                    required
+                    autoComplete="name"
+                    className="w-full rounded-xl border border-white/10 bg-black/20 py-3 pl-11 pr-4 text-sm text-white placeholder:text-zinc-600 outline-none transition focus:border-violet-500/70 focus:ring-2 focus:ring-violet-500/10"
+                  />
+                </div>
               </div>
             </div>
           )}
@@ -129,9 +148,7 @@ export default function AuthForm({ type }: AuthFormProps) {
 
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-sm text-zinc-300">
-                Password
-              </label>
+              <label className="text-sm text-zinc-300">Password</label>
 
               {isLogin && (
                 <Link
@@ -176,10 +193,7 @@ export default function AuthForm({ type }: AuthFormProps) {
                 Terms
               </Link>{" "}
               and{" "}
-              <Link
-                href="/privacy"
-                className="text-violet-400 hover:underline"
-              >
+              <Link href="/privacy" className="text-violet-400 hover:underline">
                 Privacy Policy
               </Link>
               .
@@ -190,7 +204,7 @@ export default function AuthForm({ type }: AuthFormProps) {
           <button
             type="submit"
             disabled={loading}
-            onSubmit={()=>console.log("submitted")}
+            onSubmit={() => console.log("submitted")}
             className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 py-3.5 text-sm font-semibold text-white shadow-lg shadow-violet-900/20 transition hover:from-violet-500 hover:to-indigo-500 hover:shadow-violet-900/40 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading

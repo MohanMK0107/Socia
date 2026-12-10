@@ -81,7 +81,7 @@ const NewChat = () => {
       // onClick={onClose}
     >
       <div
-        className="w-full max-w-[450px] bg-[#101010] border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
+        className="w-full max-w-[450px] bg-[var(--background)] text-[var(--foreground)] border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "concurrently \"next dev -p 3871\" \"tsx watch socket/server.ts\" ",
+    "dev": "next dev -p 3871",
     "build": "next build",
     "start": "next start ",
     "socket:start": "tsx socket/server.ts",

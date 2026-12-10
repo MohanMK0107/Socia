@@ -8,7 +8,7 @@ const page = () => {
     <div className='w-full h-full grid grid-cols-[25%_75%] '>
       <MessageSidebar/>
       <ChatView/>
-      <NewChat/>
+      {/* <NewChat/> */}
     </div>
   )
 }
